@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MyChiroAssist — More 5-Star Reviews. More Patients. On Autopilot.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,400&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F1E8;--bg2:#EDE5D3;--bgw:#FAF7F2;--ink:#1F1A15;--ink2:#4A3F33;--ink3:#7A6B58;--clay:#B8553A;--clay-bg:rgba(184,85,58,.06);--sage:#6B7A5C;--gold:#C8A55C;--gold2:#E8D4A2;--bdr:#D4C9B4;--bdr2:#E3DBCC;--wh:#FFFFFF;--star:#E8A93D}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;opacity:.03;z-index:1;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.c{max-width:1140px;margin:0 auto;padding:0 24px;position:relative;z-index:2}
+
+/* NAV */
+nav{padding:18px 0;border-bottom:1px solid var(--bdr2)}
+.nav-i{display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:'Fraunces',serif;font-weight:600;font-size:21px;letter-spacing:-.02em;color:var(--ink);display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo-m{width:30px;height:30px;background:var(--clay);border-radius:7px;display:flex;align-items:center;justify-content:center;color:var(--bg);font-weight:700;font-size:15px;font-family:'Fraunces',serif}
+.nav-r{display:flex;align-items:center;gap:16px}
+.nav-tag{font-size:12px;color:var(--ink3);font-weight:500}
+.nav-tag .dot{display:inline-block;width:6px;height:6px;background:var(--sage);border-radius:50%;margin-right:6px;vertical-align:middle;animation:pulse 2s infinite}
+.nav-btn{padding:10px 20px;background:var(--ink);color:var(--bg);border:none;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none;transition:background .2s}
+.nav-btn:hover{background:var(--clay)}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+
+/* HERO */
+.hero{padding:72px 0 56px}
+.hero-ey{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;background:var(--clay-bg);border:1px solid rgba(184,85,58,.15);border-radius:999px;font-size:12px;font-weight:700;color:var(--clay);letter-spacing:.06em;text-transform:uppercase;margin-bottom:24px;animation:fu .6s ease forwards;opacity:0}
+.hero h1{font-family:'Fraunces',serif;font-weight:500;font-size:clamp(38px,5.5vw,72px);line-height:1.06;letter-spacing:-.035em;color:var(--ink);max-width:16ch;margin-bottom:24px;animation:fu .7s .1s ease forwards;opacity:0}
+.hero h1 em{font-style:italic;font-weight:400;color:var(--clay)}
+.hero h1 .st{font-feature-settings:"lnum","tnum";font-weight:600}
+.hero-sub{font-size:18px;color:var(--ink2);max-width:560px;line-height:1.6;margin-bottom:32px;animation:fu .7s .2s ease forwards;opacity:0}
+.hero-acts{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:16px;animation:fu .7s .3s ease forwards;opacity:0}
+.btn-p{display:inline-flex;align-items:center;gap:8px;padding:16px 28px;background:var(--ink);color:var(--bg);border:none;border-radius:10px;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:600;cursor:pointer;transition:all .25s ease;text-decoration:none}
+.btn-p:hover{background:var(--clay);transform:translateY(-1px)}
+
+/* Price callout in hero */
+.hero-price{display:inline-flex;align-items:center;gap:12px;padding:12px 20px;background:var(--wh);border:1px solid var(--bdr2);border-radius:12px;margin-bottom:20px;animation:fu .7s .25s ease forwards;opacity:0}
+.hero-price-amt{font-family:'Fraunces',serif;font-size:28px;font-weight:600;color:var(--ink);letter-spacing:-.02em;line-height:1}
+.hero-price-per{font-size:14px;color:var(--ink3);font-weight:500}
+.hero-price-detail{display:flex;flex-direction:column;gap:1px}
+.hero-price-lock{font-size:12px;color:var(--clay);font-weight:700;letter-spacing:.02em}
+.hero-price-strike{font-size:13px;color:var(--ink3);text-decoration:line-through}
+.hero-price-sep{width:1px;height:36px;background:var(--bdr2)}
+
+.hero-proof{display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--ink3);animation:fu .7s .4s ease forwards;opacity:0}
+.hero-proof .stars{color:var(--star);letter-spacing:2px}
+.hero-proof .sep{width:3px;height:3px;background:var(--bdr);border-radius:50%}
+@keyframes fu{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+
+/* MOCKUP */
+.mk-sec{padding:0 0 72px;animation:fu .9s .5s ease forwards;opacity:0}
+.mk{background:var(--wh);border-radius:16px;border:1px solid var(--bdr);box-shadow:0 20px 40px -14px rgba(31,26,21,.1),0 6px 12px -6px rgba(31,26,21,.05);overflow:hidden}
+.mk-chr{padding:11px 14px;border-bottom:1px solid var(--bdr2);background:var(--bgw);display:flex;align-items:center;gap:7px}
+.mk-d{width:9px;height:9px;border-radius:50%}
+.mk-d:nth-child(1){background:#E87B6A}.mk-d:nth-child(2){background:#E8C76A}.mk-d:nth-child(3){background:#8CC88C}
+.mk-url{margin-left:10px;font-size:11px;color:var(--ink3);background:var(--wh);padding:4px 12px;border-radius:5px;border:1px solid var(--bdr2)}
+.mk-b{display:grid;grid-template-columns:1.6fr 1fr}
+.mk-l{padding:24px;border-right:1px solid var(--bdr2)}
+.mk-r{padding:24px;background:var(--bgw)}
+
+.mk-gr{font-size:12px;color:var(--ink3);margin-bottom:2px;font-weight:500}
+.mk-t{font-family:'Fraunces',serif;font-size:20px;font-weight:500;color:var(--ink);margin-bottom:20px;letter-spacing:-.02em}
+.mk-sts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:20px}
+.mk-s{padding:14px 12px;background:var(--bg);border-radius:10px;border:1px solid var(--bdr2)}
+.mk-sl{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink3);margin-bottom:5px;font-weight:600}
+.mk-sv{font-family:'Fraunces',serif;font-size:26px;font-weight:600;color:var(--ink);letter-spacing:-.02em;line-height:1;margin-bottom:3px;font-feature-settings:"lnum","tnum"}
+.mk-str{font-size:11px;color:var(--sage);font-weight:600}
+
+.mk-ch{height:100px;background:var(--bg);border-radius:10px;border:1px solid var(--bdr2);padding:12px;margin-bottom:16px}
+.mk-chl{font-size:10px;color:var(--ink3);text-transform:uppercase;letter-spacing:.08em;font-weight:600;margin-bottom:4px}
+
+.mk-comp{padding:14px;background:var(--bg);border-radius:10px;border:1px solid var(--bdr2)}
+.mk-comp-l{font-size:10px;color:var(--ink3);text-transform:uppercase;letter-spacing:.08em;font-weight:600;margin-bottom:10px}
+.mk-cr{display:flex;align-items:center;gap:10px;margin-bottom:7px;font-size:12px}
+.mk-cr:last-child{margin-bottom:0}
+.mk-cn{flex:1;color:var(--ink2);font-weight:500}
+.mk-cn.you{color:var(--clay);font-weight:700}
+.mk-bw{width:110px;height:5px;background:var(--bdr2);border-radius:3px;overflow:hidden}
+.mk-bar{height:100%;border-radius:3px;background:var(--bdr)}
+.mk-bar.you{background:var(--clay)}
+.mk-cc{font-weight:600;color:var(--ink);width:32px;text-align:right;font-feature-settings:"lnum","tnum";font-size:11px}
+
+.mk-rt{font-size:10px;color:var(--ink3);text-transform:uppercase;letter-spacing:.08em;font-weight:600;margin-bottom:12px}
+.mk-rv{padding:11px 12px;background:var(--wh);border-radius:8px;margin-bottom:7px;border:1px solid var(--bdr2)}
+.mk-rvh{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.mk-rvn{font-size:12px;font-weight:600;color:var(--ink)}
+.mk-rvs{color:var(--star);font-size:11px;letter-spacing:1px}
+.mk-rvt{font-size:11px;color:var(--ink2);line-height:1.5}
+.mk-rvm{font-size:10px;color:var(--ink3);margin-top:4px;font-weight:500}
+.mk-rv-new{background:linear-gradient(135deg,rgba(232,212,162,.25) 0%,var(--wh) 100%);border-color:var(--gold);animation:rvp 3s ease infinite}
+.mk-badge{display:inline-block;font-size:8px;background:var(--sage);color:var(--bg);padding:2px 5px;border-radius:3px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-right:4px}
+@keyframes rvp{0%,100%{box-shadow:0 0 0 0 rgba(200,165,92,.3)}50%{box-shadow:0 0 0 5px rgba(200,165,92,0)}}
+
+.mk-ai{margin-top:8px;padding:9px 11px;background:var(--clay-bg);border-radius:7px;border:1px solid rgba(184,85,58,.1)}
+.mk-ail{font-size:9px;color:var(--clay);font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:3px;display:flex;align-items:center;gap:4px}
+.mk-ait{font-size:11px;color:var(--ink2);line-height:1.45;font-style:italic}
+.mk-aia{display:flex;gap:6px;margin-top:6px}
+.mk-aib{font-size:10px;padding:4px 10px;border-radius:5px;font-weight:600;cursor:pointer;border:none}
+.mk-aib-ok{background:var(--sage);color:var(--wh)}
+.mk-aib-ed{background:transparent;color:var(--ink3);border:1px solid var(--bdr2)}
+
+/* VALUES */
+.vals{padding:72px 0;border-top:1px solid var(--bdr2)}
+.vals-ey{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--clay);font-weight:700;margin-bottom:12px}
+.vals-t{font-family:'Fraunces',serif;font-size:clamp(30px,3.8vw,48px);font-weight:500;letter-spacing:-.03em;line-height:1.1;color:var(--ink);max-width:20ch;margin-bottom:56px}
+.vals-t em{font-style:italic;color:var(--clay);font-weight:400}
+.vals-g{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--bdr2)}
+.val{padding:36px 24px 36px 0;border-right:1px solid var(--bdr2)}
+.val:last-child{border-right:none;padding-right:0}
+.val:not(:first-child){padding-left:24px}
+.val-n{font-family:'Fraunces',serif;font-size:12px;color:var(--clay);font-weight:600;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.val-n::after{content:'';flex:1;height:1px;background:var(--bdr2)}
+.val h3{font-family:'Fraunces',serif;font-size:22px;font-weight:500;letter-spacing:-.015em;line-height:1.2;color:var(--ink);margin-bottom:10px}
+.val p{font-size:15px;color:var(--ink2);line-height:1.6}
+
+/* AI SHOWCASE */
+.ai-show{padding:72px 0;background:var(--ink);border-top:1px solid var(--bdr2);color:var(--bg);position:relative;overflow:hidden}
+.ai-show::before{content:'';position:absolute;inset:0;opacity:.04;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.ai-header{text-align:center;margin-bottom:48px;position:relative;z-index:2}
+.ai-ey{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--clay-light, #D4715A);font-weight:700;margin-bottom:12px}
+.ai-title{font-family:'Fraunces',serif;font-size:clamp(28px,3.5vw,44px);font-weight:500;letter-spacing:-.025em;line-height:1.1;max-width:20ch;margin:0 auto 16px}
+.ai-title em{font-style:italic;color:var(--gold2)}
+.ai-sub{font-size:16px;color:rgba(246,241,232,.6);max-width:480px;margin:0 auto;line-height:1.55}
+
+.ai-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;position:relative;z-index:2}
+.ai-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:28px;backdrop-filter:blur(4px)}
+.ai-card-label{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--gold);font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:6px}
+.ai-card-label::before{content:'✦';font-size:12px}
+
+.ai-before,.ai-after{padding:14px;border-radius:8px;font-size:13px;line-height:1.55}
+.ai-before{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);color:rgba(246,241,232,.5);margin-bottom:12px;position:relative}
+.ai-before-tag{position:absolute;top:8px;right:10px;font-size:8px;text-transform:uppercase;letter-spacing:.08em;font-weight:700;color:rgba(246,241,232,.3);background:rgba(255,255,255,.06);padding:2px 6px;border-radius:3px}
+.ai-after{background:rgba(107,122,92,.15);border:1px solid rgba(107,122,92,.2);color:var(--bg)}
+.ai-after-tag{font-size:8px;text-transform:uppercase;letter-spacing:.08em;font-weight:700;color:var(--sage-light, #8FA07E);margin-bottom:6px}
+
+/* HOW */
+.how{padding:72px 0;background:var(--bg2);border-top:1px solid var(--bdr2);border-bottom:1px solid var(--bdr2)}
+.how-hdr{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end;margin-bottom:56px}
+.how-t{font-family:'Fraunces',serif;font-size:clamp(30px,3.8vw,46px);font-weight:500;letter-spacing:-.03em;line-height:1.1;color:var(--ink)}
+.how-t em{font-style:italic;color:var(--clay);font-weight:400}
+.how-sub{font-size:16px;color:var(--ink2);line-height:1.6}
+
+.how-g{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.stp{padding:24px;background:var(--bg);border-radius:14px;border:1px solid var(--bdr2);transition:transform .3s,box-shadow .3s}
+.stp:hover{transform:translateY(-3px);box-shadow:0 14px 28px -14px rgba(31,26,21,.1)}
+.stp-n{font-family:'Fraunces',serif;font-size:32px;font-weight:400;font-style:italic;color:var(--clay);line-height:1;margin-bottom:12px}
+.stp h4{font-family:'Fraunces',serif;font-size:18px;font-weight:600;color:var(--ink);margin-bottom:6px;line-height:1.25}
+.stp p{font-size:14px;color:var(--ink2);line-height:1.55}
+.stp-time{display:inline-flex;align-items:center;gap:4px;font-size:11px;color:var(--sage);font-weight:600;margin-top:8px;padding:3px 8px;background:rgba(107,122,92,.08);border-radius:4px}
+
+/* FLOW */
+.flow-sec{margin-top:48px}
+.flow-l{text-align:center;font-size:12px;color:var(--ink3);font-weight:600;text-transform:uppercase;letter-spacing:.1em;margin-bottom:20px}
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;max-width:860px;margin:0 auto}
+.flow-c{background:var(--bg);border:1px solid var(--bdr2);border-radius:14px;padding:20px;text-align:center}
+.flow-ci{font-size:26px;margin-bottom:8px}
+.flow-c h5{font-family:'Fraunces',serif;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:4px}
+.flow-c p{font-size:11px;color:var(--ink2);line-height:1.45}
+.flow-a{text-align:center;color:var(--clay);font-size:18px;padding:0 6px}
+
+/* SMS */
+.sms-sec{margin-top:28px;display:flex;justify-content:center}
+.sms-ph{width:280px;background:var(--wh);border-radius:22px;border:1px solid var(--bdr);overflow:hidden;box-shadow:0 10px 24px -10px rgba(31,26,21,.1)}
+.sms-top{padding:9px 14px;background:var(--bgw);border-bottom:1px solid var(--bdr2);font-size:12px;font-weight:600;color:var(--ink);text-align:center}
+.sms-body{padding:14px}
+.sms-time{text-align:right;font-size:10px;color:var(--ink3);margin-bottom:4px}
+.sms-bub{background:var(--sage);color:var(--wh);padding:10px 13px;border-radius:14px 14px 4px 14px;font-size:13px;line-height:1.45;max-width:92%;margin-left:auto}
+.sms-bub .lnk{color:#C8E6C9;text-decoration:underline;text-underline-offset:2px}
+.sms-opt{text-align:center;font-size:9px;color:var(--ink3);margin-top:7px;padding-top:7px;border-top:1px solid var(--bdr2)}
+
+/* FAQ */
+.faq{padding:72px 0;border-top:1px solid var(--bdr2)}
+.faq-hdr{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.faq-t{font-family:'Fraunces',serif;font-size:clamp(30px,3.8vw,44px);font-weight:500;letter-spacing:-.03em;line-height:1.1;color:var(--ink)}
+.faq-t em{font-style:italic;color:var(--clay);font-weight:400}
+.faq-list{display:flex;flex-direction:column}
+.faq-i{border-bottom:1px solid var(--bdr2);padding:18px 0}
+.faq-i:first-child{border-top:1px solid var(--bdr2)}
+.faq-q{font-family:'Fraunces',serif;font-size:17px;font-weight:600;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:14px;letter-spacing:-.01em}
+.faq-tg{font-size:18px;color:var(--clay);transition:transform .3s;flex-shrink:0;width:20px;text-align:center;font-weight:400}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s,padding .35s;font-size:15px;color:var(--ink2);line-height:1.6}
+.faq-i.open .faq-a{max-height:200px;padding-top:10px}
+.faq-i.open .faq-tg{transform:rotate(45deg)}
+
+/* SIGNUP */
+.su{padding:80px 0}
+.su-box{max-width:560px;margin:0 auto;text-align:center;padding:48px 40px;background:var(--wh);border:1px solid var(--bdr);border-radius:18px;box-shadow:0 20px 40px -20px rgba(31,26,21,.1)}
+.su-tag{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;background:var(--gold2);color:var(--ink);border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:14px}
+.su-tag::before{content:'';width:5px;height:5px;background:var(--clay);border-radius:50%}
+.su-box h2{font-family:'Fraunces',serif;font-size:34px;font-weight:500;letter-spacing:-.025em;line-height:1.1;color:var(--ink);margin-bottom:10px}
+.su-box h2 em{font-style:italic;color:var(--clay)}
+.su-pr{font-size:16px;color:var(--ink2);margin-bottom:6px}
+.su-pr strong{color:var(--ink);font-weight:600}
+.su-pr .x{text-decoration:line-through;color:var(--ink3);margin-right:6px}
+.su-launch{font-size:14px;color:var(--sage);font-weight:600;margin-bottom:20px}
+.su-nocc{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--ink3);margin-bottom:20px;padding:6px 14px;background:var(--bg);border-radius:999px;border:1px solid var(--bdr2)}
+.su-nocc svg{width:14px;height:14px;fill:var(--sage)}
+form{display:flex;flex-direction:column;gap:10px}
+.fi input{width:100%;padding:15px 16px;font-size:15px;font-family:'DM Sans',sans-serif;background:var(--bg);border:1px solid var(--bdr2);border-radius:9px;color:var(--ink);outline:none;transition:border-color .2s,background .2s}
+.fi input::placeholder{color:var(--ink3)}
+.fi input:focus{border-color:var(--clay);background:var(--wh)}
+.su-btn{width:100%;padding:17px;background:var(--ink);color:var(--bg);border:none;border-radius:9px;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:600;cursor:pointer;transition:background .25s,transform .25s;margin-top:4px}
+.su-btn:hover{background:var(--clay);transform:translateY(-1px)}
+.su-ft{font-size:13px;color:var(--ink3);margin-top:16px;line-height:1.5}
+.su-ft .ct{color:var(--clay);font-weight:700}
+.su-ft .sp{color:var(--ink);font-weight:600}
+.ok{display:none;padding:20px;text-align:center}
+.ok.show{display:block;animation:fu .5s ease}
+.ok-chk{width:44px;height:44px;background:var(--sage);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;color:var(--bg);font-size:22px}
+.ok h3{font-family:'Fraunces',serif;font-size:24px;font-weight:500;color:var(--ink);margin-bottom:8px;letter-spacing:-.02em}
+.ok p{color:var(--ink2);font-size:15px;line-height:1.55}
+
+footer{padding:28px 0;border-top:1px solid var(--bdr2);text-align:center;font-size:13px;color:var(--ink3)}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .hero{padding:48px 0 36px}
+  .hero h1{max-width:100%}
+  .nav-btn{display:none}
+  .mk-b{grid-template-columns:1fr}
+  .mk-l{border-right:none;border-bottom:1px solid var(--bdr2);padding:18px}
+  .mk-r{padding:18px}
+  .mk-sts{grid-template-columns:1fr 1fr 1fr;gap:6px}
+  .mk-s{padding:10px 8px}
+  .mk-sv{font-size:20px}
+  .mk-comp{display:none}
+  .vals-g{grid-template-columns:1fr}
+  .val{border-right:none;border-bottom:1px solid var(--bdr2);padding:24px 0}
+  .val:not(:first-child){padding-left:0}
+  .val:last-child{border-bottom:none}
+  .ai-grid{grid-template-columns:1fr}
+  .how{padding:48px 0}
+  .how-hdr{grid-template-columns:1fr;gap:16px;margin-bottom:36px}
+  .how-g{grid-template-columns:1fr}
+  .flow{grid-template-columns:1fr;gap:0}
+  .flow-a{transform:rotate(90deg);padding:6px 0}
+  .faq-hdr{grid-template-columns:1fr;gap:20px}
+  .su{padding:48px 0}
+  .su-box{padding:32px 18px}
+  .su-box h2{font-size:26px}
+  .hero-price{flex-wrap:wrap;justify-content:center;text-align:center}
+}
+@media(max-width:560px){
+  .c{padding:0 16px}
+  .hero-proof{flex-direction:column;align-items:flex-start;gap:6px}
+  .hero-proof .sep{display:none}
+  .nav-tag{display:none}
+  .sms-ph{width:100%}
+  .hero-price-amt{font-size:24px}
+  .mk-sts{grid-template-columns:1fr 1fr 1fr}
+}
+@media(min-width:901px){.nav-btn{display:inline-flex}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="c">
+    <div class="nav-i">
+      <a class="logo" href="#"><div class="logo-m">M</div>MyChiroAssist</a>
+      <div class="nav-r">
+        <div class="nav-tag"><span class="dot"></span>Launching Memorial Day Weekend</div>
+        <a href="#signup" class="nav-btn">Join Waitlist</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="c">
+    <div class="hero-ey">Built exclusively for chiropractors</div>
+    <h1>
+      <span class="st">93%</span> of patients check Google reviews before booking. <em>Are yours winning?</em>
+    </h1>
+    <p class="hero-sub">
+      Your competitor down the street has 400 reviews. You have 40. Every time someone searches "chiropractor near me," they're clicking on them — not you. We fix that gap, automatically, using AI. You just upload your weekly patient list.
+    </p>
+
+    <div class="hero-price">
+      <div class="hero-price-amt">$99<span class="hero-price-per">/mo</span></div>
+      <div class="hero-price-sep"></div>
+      <div class="hero-price-detail">
+        <div class="hero-price-lock">Founding member rate — locked for life</div>
+        <div class="hero-price-strike">Standard price: $199/mo</div>
+      </div>
+    </div>
+
+    <div class="hero-acts">
+      <a href="#signup" class="btn-p">Claim My Founding Member Spot →</a>
+    </div>
+    <div class="hero-proof">
+      <span>No credit card required</span>
+      <span class="sep"></span>
+      <span>First 100 members only</span>
+      <span class="sep"></span>
+      <span>Launching Memorial Day Weekend</span>
+    </div>
+  </div>
+</section>
+
+<section class="mk-sec">
+  <div class="c">
+    <div class="mk">
+      <div class="mk-chr">
+        <div class="mk-d"></div><div class="mk-d"></div><div class="mk-d"></div>
+        <div class="mk-url">app.mychiroassist.com/dashboard</div>
+      </div>
+      <div class="mk-b">
+        <div class="mk-l">
+          <div class="mk-gr">Good morning, Dr. Thompson</div>
+          <div class="mk-t">Your practice this month</div>
+          <div class="mk-sts">
+            <div class="mk-s"><div class="mk-sl">New Reviews</div><div class="mk-sv">27</div><div class="mk-str">↑ 350% vs last mo.</div></div>
+            <div class="mk-s"><div class="mk-sl">Avg. Rating</div><div class="mk-sv">4.9</div><div class="mk-str">↑ from 4.7</div></div>
+            <div class="mk-s"><div class="mk-sl">Texts Sent</div><div class="mk-sv">94</div><div class="mk-str">29% converted</div></div>
+          </div>
+          <div class="mk-ch">
+            <div class="mk-chl">Reviews per week — last 12 weeks</div>
+            <svg viewBox="0 0 400 55" preserveAspectRatio="none" style="width:100%;height:52px">
+              <defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#B8553A" stop-opacity=".18"/><stop offset="100%" stop-color="#B8553A" stop-opacity="0"/></linearGradient></defs>
+              <path d="M0 48 L33 44 L66 46 L100 40 L133 36 L166 30 L200 24 L233 18 L266 14 L300 10 L333 7 L366 5 L400 3 L400 55 L0 55Z" fill="url(#cg)"/>
+              <path d="M0 48 L33 44 L66 46 L100 40 L133 36 L166 30 L200 24 L233 18 L266 14 L300 10 L333 7 L366 5 L400 3" stroke="#B8553A" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="400" cy="3" r="3" fill="#B8553A"/><circle cx="400" cy="3" r="6" fill="#B8553A" opacity=".15"/>
+            </svg>
+          </div>
+          <div class="mk-comp">
+            <div class="mk-comp-l">Your reviews vs. local competitors</div>
+            <div class="mk-cr"><div class="mk-cn">City Chiropractic Ctr</div><div class="mk-bw"><div class="mk-bar" style="width:100%"></div></div><div class="mk-cc">412</div></div>
+            <div class="mk-cr"><div class="mk-cn you">You (Thompson Chiro)</div><div class="mk-bw"><div class="mk-bar you" style="width:45%"></div></div><div class="mk-cc">187</div></div>
+            <div class="mk-cr"><div class="mk-cn">The Joint — Frisco</div><div class="mk-bw"><div class="mk-bar" style="width:38%"></div></div><div class="mk-cc">156</div></div>
+            <div class="mk-cr"><div class="mk-cn">Peak Wellness Chiro</div><div class="mk-bw"><div class="mk-bar" style="width:22%"></div></div><div class="mk-cc">91</div></div>
+          </div>
+        </div>
+        <div class="mk-r">
+          <div class="mk-rt">Latest reviews</div>
+          <div class="mk-rv mk-rv-new">
+            <div class="mk-rvh"><div class="mk-rvn"><span class="mk-badge">New</span>Sarah M.</div><div class="mk-rvs">★★★★★</div></div>
+            <div class="mk-rvt">"Dr. Thompson fixed the chronic lower back pain I've had for years. Already better after 3 sessions."</div>
+            <div class="mk-rvm">2 hours ago · Google</div>
+            <div class="mk-ai">
+              <div class="mk-ail">✦ AI-drafted response — ready to post</div>
+              <div class="mk-ait">"Thank you so much, Sarah! We're thrilled you're feeling better. Helping patients with chronic pain is exactly why we do this. See you at your next visit!"</div>
+              <div class="mk-aia"><button class="mk-aib mk-aib-ok">✓ Approve</button><button class="mk-aib mk-aib-ed">Edit</button></div>
+            </div>
+          </div>
+          <div class="mk-rv">
+            <div class="mk-rvh"><div class="mk-rvn">Mike P.</div><div class="mk-rvs">★★★★★</div></div>
+            <div class="mk-rvt">"Best chiro in the area. Honest, skilled, always on time."</div>
+            <div class="mk-rvm">Yesterday · Google · ✓ AI response posted</div>
+          </div>
+          <div class="mk-rv">
+            <div class="mk-rvh"><div class="mk-rvn">Jennifer K.</div><div class="mk-rvs">★★★★★</div></div>
+            <div class="mk-rvt">"My whole family goes here now. Professional and caring."</div>
+            <div class="mk-rvm">2 days ago · Google · ✓ AI response posted</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="vals">
+  <div class="c">
+    <div class="vals-ey">— Why chiropractors choose us</div>
+    <h2 class="vals-t">Your patients love you. <em>Google just doesn't know it yet.</em></h2>
+    <div class="vals-g">
+      <div class="val">
+        <div class="val-n">01</div>
+        <h3>More reviews than your competitors</h3>
+        <p>After every adjustment, your patient gets a perfectly-timed text with a one-tap Google review link. No awkward asking. No staff training. Just more five-star reviews, every single week.</p>
+      </div>
+      <div class="val">
+        <div class="val-n">02</div>
+        <h3>AI writes your review responses</h3>
+        <p>Every new review gets a warm, personalized response drafted by AI — in your voice, not a robot's. You approve with one tap. Patients feel heard. Google sees engagement.</p>
+      </div>
+      <div class="val">
+        <div class="val-n">03</div>
+        <h3>Track your rank vs. local competition</h3>
+        <p>See your review count vs. every competitor within 10 miles. Track weekly growth. Watch the gap close as your reviews pour in and your Google Maps ranking climbs.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ai-show">
+  <div class="c">
+    <div class="ai-header">
+      <div class="ai-ey">— Powered by AI</div>
+      <h2 class="ai-title">AI that sounds like <em>you,</em> not a robot.</h2>
+      <p class="ai-sub">Our AI learns your practice's voice and crafts responses that feel personal and genuine — not templated or awkward.</p>
+    </div>
+    <div class="ai-grid">
+      <div class="ai-card">
+        <div class="ai-card-label">Review response</div>
+        <div class="ai-before">
+          <div class="ai-before-tag">Without AI</div>
+          "Thank you for your review. We appreciate your feedback and look forward to seeing you again."
+        </div>
+        <div class="ai-after">
+          <div class="ai-after-tag">✦ With MyChiroAssist AI</div>
+          "Thanks so much, David! So glad the sciatica relief is holding up — that adjustment technique we used works well for your type of nerve compression. See you in two weeks for the follow-up!"
+        </div>
+      </div>
+      <div class="ai-card">
+        <div class="ai-card-label">Review request text</div>
+        <div class="ai-before">
+          <div class="ai-before-tag">Generic ask</div>
+          "Please leave us a review on Google. Here is the link: [url]"
+        </div>
+        <div class="ai-after">
+          <div class="ai-after-tag">✦ With MyChiroAssist AI</div>
+          "Hi Maria — thanks for coming in today! Hope the neck is already feeling looser. If you have 10 seconds, we'd love a quick Google review: [link]. Means the world to a small practice like ours."
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="how">
+  <div class="c">
+    <div class="how-hdr">
+      <h2 class="how-t">Set up in five minutes. <em>Thirty seconds a week</em> after that.</h2>
+      <p class="how-sub">Export your weekly patient list from whatever scheduler you already use. Upload it. We handle everything else — the texts, the timing, the follow-ups, the AI responses.</p>
+    </div>
+    <div class="how-g">
+      <div class="stp">
+        <div class="stp-n">01</div>
+        <h4>Connect your Google Business Profile</h4>
+        <p>One-click setup. We pull your current reviews, rating, and local competitors automatically.</p>
+        <div class="stp-time">⏱ One-time · 2 minutes</div>
+      </div>
+      <div class="stp">
+        <div class="stp-n">02</div>
+        <h4>Upload your weekly patient list</h4>
+        <p>Export from ChiroTouch, Jane, Genesis — any scheduler. Drag the CSV into our dashboard. Names and phone numbers, that's it.</p>
+        <div class="stp-time">⏱ Weekly · 30 seconds</div>
+      </div>
+      <div class="stp">
+        <div class="stp-n">03</div>
+        <h4>Patients get a perfectly-timed text</h4>
+        <p>3 hours after their visit, they receive a friendly AI-crafted message with a one-tap link to your Google review page.</p>
+        <div class="stp-time">⏱ Automatic · hands-free</div>
+      </div>
+      <div class="stp">
+        <div class="stp-n">04</div>
+        <h4>Reviews come in. AI responds. You grow.</h4>
+        <p>New reviews appear. AI drafts a personalized response. You approve with one tap. Your ranking climbs. New patients find you.</p>
+        <div class="stp-time">⏱ Automatic · hands-free</div>
+      </div>
+    </div>
+
+    <div class="flow-sec">
+      <div class="flow-l">What your patient experiences</div>
+      <div class="flow">
+        <div class="flow-c"><div class="flow-ci">🦴</div><h5>Gets adjusted</h5><p>Leaves your office feeling great</p></div>
+        <div class="flow-a">→</div>
+        <div class="flow-c"><div class="flow-ci">💬</div><h5>Gets a friendly text</h5><p>Perfectly timed, with a one-tap link</p></div>
+        <div class="flow-a">→</div>
+        <div class="flow-c"><div class="flow-ci">⭐</div><h5>Leaves 5 stars</h5><p>Ten seconds. Your count climbs.</p></div>
+      </div>
+    </div>
+
+    <div class="sms-sec">
+      <div class="sms-ph">
+        <div class="sms-top">Thompson Chiropractic</div>
+        <div class="sms-body">
+          <div class="sms-time">Today, 4:32 PM</div>
+          <div class="sms-bub">Hi Sarah — thanks for coming in to Thompson Chiropractic today! Hope the back is feeling better already. If you have 10 seconds, we'd love a Google review: <span class="lnk">g.page/r/thompsonchiro</span> — means the world!</div>
+          <div class="sms-opt">Reply STOP to opt out · Sent via MyChiroAssist</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq">
+  <div class="c">
+    <div class="faq-hdr">
+      <h2 class="faq-t">Questions <em>you probably have.</em></h2>
+      <div class="faq-list">
+        <div class="faq-i open">
+          <div class="faq-q">How do you get my patients' phone numbers?<span class="faq-tg">+</span></div>
+          <div class="faq-a">You upload them. Once a week, export your patient list from whatever scheduler you already use (ChiroTouch, Jane, Genesis, even a spreadsheet). Drag it into our dashboard. We never access your systems directly — you always control what data we see.</div>
+        </div>
+        <div class="faq-i">
+          <div class="faq-q">Does this work with my scheduling software?<span class="faq-tg">+</span></div>
+          <div class="faq-a">Yes — it works with every scheduling system. If your software can export a list of patient names and phone numbers (and they all can), we're compatible. No integrations to set up, no IT headaches.</div>
+        </div>
+        <div class="faq-i">
+          <div class="faq-q">Is asking for reviews allowed by Google?<span class="faq-tg">+</span></div>
+          <div class="faq-a">Yes. Google explicitly encourages businesses to ask customers for reviews. What's not allowed is offering incentives for reviews or posting fake ones. We simply make it easy for your real patients to share their real experience.</div>
+        </div>
+        <div class="faq-i">
+          <div class="faq-q">What if a patient leaves a negative review?<span class="faq-tg">+</span></div>
+          <div class="faq-a">Our AI drafts a thoughtful, empathetic response that acknowledges the concern without being defensive. You review and approve it before it goes live. A well-handled negative review actually builds trust with prospective patients.</div>
+        </div>
+        <div class="faq-i">
+          <div class="faq-q">How is this different from Podium or Birdeye?<span class="faq-tg">+</span></div>
+          <div class="faq-a">Those platforms charge $300-500/month and are built for multi-location enterprises. We do one thing — get chiropractors more Google reviews using AI — and we do it for $99/mo. No demos, no annual contracts, no feature bloat.</div>
+        </div>
+        <div class="faq-i">
+          <div class="faq-q">Do I have to sign a contract?<span class="faq-tg">+</span></div>
+          <div class="faq-a">No contracts. Month-to-month. Cancel anytime. Founding members keep $99/mo for life as long as their subscription stays active.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="su" id="signup">
+  <div class="c">
+    <div class="su-box">
+      <div id="fv">
+        <div class="su-tag">Founding Member Offer — First 100 Only</div>
+        <h2>Lock in <em>$99/month.</em> Forever.</h2>
+        <p class="su-pr"><span class="x">$199/mo</span><strong>$99/month</strong> — for life. Founding members only.</p>
+        <p class="su-launch">Launching Memorial Day Weekend 2026</p>
+        <div class="su-nocc">
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+          No credit card required. No charge until launch.
+        </div>
+        <form id="wf">
+          <div class="fi"><input type="email" id="em" placeholder="your@email.com" required></div>
+          <div class="fi"><input type="text" id="pn" placeholder="Your practice name" required></div>
+          <button type="submit" class="su-btn">Claim My Founding Spot →</button>
+        </form>
+        <p class="su-ft"><span class="ct">47</span> of <span class="sp">100</span> founding spots claimed. Once they're gone, the price goes to $199/mo.</p>
+      </div>
+      <div class="ok" id="sv">
+        <div class="ok-chk">✓</div>
+        <h3>You're in.</h3>
+        <p>You've locked in your founding member spot at $99/mo for life. We'll email you the moment we launch Memorial Day Weekend. Check your inbox for a welcome note.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="c">© 2026 MyChiroAssist · Built for chiropractors who deserve to be found.</div></footer>
+
+<script>
+document.querySelectorAll('.faq-q').forEach(q=>{q.addEventListener('click',()=>{const i=q.parentElement;const o=i.classList.contains('open');document.querySelectorAll('.faq-i').forEach(x=>x.classList.remove('open'));if(!o)i.classList.add('open')})});
+document.getElementById('wf').addEventListener('submit',function(e){e.preventDefault();const em=document.getElementById('em').value;const pn=document.getElementById('pn').value;console.log('Signup:',{em,pn});document.getElementById('fv').style.display='none';document.getElementById('sv').classList.add('show')});
+</script>
+
+</body>
+</html>
