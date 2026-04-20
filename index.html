@@ -545,7 +545,7 @@ footer{padding:28px 0;border-top:1px solid var(--bdr2);text-align:center;font-si
 
 <script>
 document.querySelectorAll('.faq-q').forEach(q=>{q.addEventListener('click',()=>{const i=q.parentElement;const o=i.classList.contains('open');document.querySelectorAll('.faq-i').forEach(x=>x.classList.remove('open'));if(!o)i.classList.add('open')})});
-document.getElementById('wf').addEventListener('submit',function(e){e.preventDefault();const em=document.getElementById('em').value;const pn=document.getElementById('pn').value;console.log('Signup:',{em,pn});document.getElementById('fv').style.display='none';document.getElementById('sv').classList.add('show')});
+document.getElementById('wf').addEventListener('submit',function(e){e.preventDefault();const em=document.getElementById('em').value;const pn=document.getElementById('pn').value;const btn=document.querySelector('.su-btn');btn.textContent='Submitting...';btn.disabled=true;fetch('https://script.google.com/macros/s/AKfycbxTc-DMb7jo7Q8z77cicw8gNUXeNDpWr6UvQVbT75Sf5j4kk4YBNW72SXiq2WEIpnS7tQ/exec',{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em,practice:pn})});setTimeout(function(){document.getElementById('fv').style.display='none';document.getElementById('sv').classList.add('show')},1500)});
 </script>
 
 </body>
